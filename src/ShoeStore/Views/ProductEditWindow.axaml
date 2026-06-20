@@ -1,0 +1,118 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ShoeStore.ViewModels"
+        xmlns:m="using:ShoeStore.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="640"
+        x:Class="ShoeStore.Views.ProductEditWindow"
+        x:DataType="vm:ProductEditViewModel"
+        Icon="/Assets/app-icon.png"
+        Width="520" Height="700"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="{Binding Title}">
+
+    <DockPanel Background="#EEF2F7">
+        <Border DockPanel.Dock="Top" Background="#1F3A5F" Padding="16,12">
+            <TextBlock Text="{Binding Title}" Foreground="White" FontSize="18" FontWeight="Bold"/>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="White" Padding="16,12">
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+                <Button Content="Отмена" Command="{Binding CancelCommand}" Padding="18,8"/>
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" IsDefault="True"
+                        Background="#2E8B57" Foreground="White" Padding="18,8"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer>
+            <StackPanel Margin="20" Spacing="10">
+                <StackPanel IsVisible="{Binding ShowId}" Spacing="2">
+                    <TextBlock Text="Код товара" Foreground="#33475B"/>
+                    <TextBox Text="{Binding IdText}" IsReadOnly="True" IsEnabled="False"/>
+                </StackPanel>
+
+                <TextBlock Text="Фотография (300×200)" Foreground="#33475B"/>
+                <Border Width="300" Height="200" HorizontalAlignment="Left" CornerRadius="6"
+                        ClipToBounds="True" Background="#F0F0F0" BorderBrush="#DBE2EC" BorderThickness="1">
+                    <Image Source="{Binding ImagePath, Converter={StaticResource Img}}" Stretch="UniformToFill"/>
+                </Border>
+                <Button Content="Загрузить / заменить фото" Command="{Binding PickImageCommand}"
+                        HorizontalAlignment="Left" Padding="14,6"/>
+
+                <TextBlock Text="Наименование" Foreground="#33475B"/>
+                <TextBox Text="{Binding ProductName}" PlaceholderText="Например: Кроссовки беговые"/>
+
+                <TextBlock Text="Описание" Foreground="#33475B"/>
+                <TextBox Text="{Binding Description}" AcceptsReturn="True" Height="70"
+                         TextWrapping="Wrap" PlaceholderText="Краткое описание товара"/>
+
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Категория" Foreground="#33475B"/>
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Categories}"
+                                  SelectedItem="{Binding SelectedCategory}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="m:Category">
+                                    <TextBlock Text="{Binding CategoryName}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="2">
+                        <TextBlock Text="Производитель" Foreground="#33475B"/>
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Manufacturers}"
+                                  SelectedItem="{Binding SelectedManufacturer}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="m:Manufacturer">
+                                    <TextBlock Text="{Binding ManufacturerName}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Поставщик" Foreground="#33475B"/>
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Suppliers}"
+                                  SelectedItem="{Binding SelectedSupplier}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="m:Supplier">
+                                    <TextBlock Text="{Binding SupplierName}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="2">
+                        <TextBlock Text="Единица измерения" Foreground="#33475B"/>
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Units}"
+                                  SelectedItem="{Binding SelectedUnit}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="m:Unit">
+                                    <TextBlock Text="{Binding UnitName}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,12,*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock Text="Цена, ₽" Foreground="#33475B"/>
+                        <TextBox Text="{Binding PriceText}" PlaceholderText="0.00"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="2">
+                        <TextBlock Text="Остаток" Foreground="#33475B"/>
+                        <TextBox Text="{Binding StockText}" PlaceholderText="0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4" Spacing="2">
+                        <TextBlock Text="Скидка, %" Foreground="#33475B"/>
+                        <TextBox Text="{Binding DiscountText}" PlaceholderText="0"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

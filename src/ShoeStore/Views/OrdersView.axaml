@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ShoeStore.ViewModels"
+             xmlns:m="using:ShoeStore.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="600"
+             x:Class="ShoeStore.Views.OrdersView"
+             x:DataType="vm:OrdersViewModel">
+
+    <DockPanel Background="#EEF2F7">
+        <Border DockPanel.Dock="Top" Background="White" Padding="14,10" Margin="12,12,12,0"
+                CornerRadius="8">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Button Content="← Назад" Command="{Binding BackCommand}"
+                        Background="#1F3A5F" Foreground="White" Padding="14,6"/>
+                <TextBlock Text="Заказы" FontSize="18" FontWeight="Bold"
+                           VerticalAlignment="Center" Foreground="#1F3A5F"/>
+            </StackPanel>
+        </Border>
+
+        <ListBox Margin="12" Background="Transparent" ItemsSource="{Binding Orders}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="m:CustomerOrder">
+                    <Border Margin="0,0,0,8" CornerRadius="8" Padding="12"
+                            Background="White" BorderBrush="#DBE2EC" BorderThickness="1">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0" FontWeight="Bold" FontSize="15" Foreground="#1F3A5F">
+                                    <Run Text="Заказ №"/><Run Text="{Binding OrderID}"/>
+                                    <Run Text=" от "/><Run Text="{Binding OrderDate}"/>
+                                </TextBlock>
+                                <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="#2E8B57"
+                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="m:OrderItem">
+                                        <TextBlock Margin="12,2,0,0" Foreground="#33475B">
+                                            <Run Text="•"/>
+                                            <Run Text="{Binding Product.ProductName}"/>
+                                            <Run Text=" — "/>
+                                            <Run Text="{Binding Quantity}"/>
+                                            <Run Text="шт."/>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

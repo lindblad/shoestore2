@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="220"
+        x:Class="ShoeStore.Views.MessageBoxWindow"
+        Icon="/Assets/app-icon.png"
+        Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Title="Сообщение">
+
+    <DockPanel Background="White" MinHeight="170">
+        <Border DockPanel.Dock="Bottom" Background="#F2F5F9" Padding="16,12">
+            <StackPanel Name="Buttons" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right"/>
+        </Border>
+
+        <Grid Margin="22" ColumnDefinitions="Auto,16,*">
+            <Border Grid.Column="0" Name="IconCircle" Width="52" Height="52" CornerRadius="26"
+                    Background="#1F3A5F" VerticalAlignment="Top">
+                <TextBlock Name="IconGlyph" FontSize="26" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Name="TitleText" FontSize="17" FontWeight="Bold" Foreground="#1F3A5F"
+                           TextWrapping="Wrap"/>
+                <TextBlock Name="MessageText" FontSize="13" Foreground="#33475B" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

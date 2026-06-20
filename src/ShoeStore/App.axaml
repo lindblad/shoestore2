@@ -1,0 +1,21 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ShoeStore.App"
+             xmlns:local="using:ShoeStore"
+             xmlns:conv="using:ShoeStore.Converters"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <conv:RowBackgroundConverter x:Key="RowBg"/>
+        <conv:RowForegroundConverter x:Key="RowFg"/>
+        <conv:ImagePathConverter x:Key="Img"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

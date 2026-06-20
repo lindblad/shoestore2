@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ShoeStore.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="640"
+             x:Class="ShoeStore.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+    <Panel Background="#EEF2F7">
+        <Border Width="380" Padding="32" CornerRadius="12"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="White" BoxShadow="0 8 28 0 #22000000">
+            <StackPanel Spacing="14">
+                <Image Source="avares://ShoeStore/Assets/logo.png" Width="64" Height="64"
+                       HorizontalAlignment="Center"/>
+                <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold"
+                           HorizontalAlignment="Center" Foreground="#1F3A5F"/>
+                <TextBlock Text="Магазин обуви «ОбувьТорг»" FontSize="13"
+                           HorizontalAlignment="Center" Foreground="#6B7A90"/>
+
+                <TextBlock Text="Логин" Margin="0,8,0,0" Foreground="#33475B"/>
+                <TextBox Text="{Binding Login}" PlaceholderText="Введите логин"/>
+
+                <TextBlock Text="Пароль" Foreground="#33475B"/>
+                <TextBox Text="{Binding Password}" PlaceholderText="Введите пароль" PasswordChar="•"/>
+
+                <TextBlock Text="{Binding Error}" Foreground="#C0392B" TextWrapping="Wrap"
+                           IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                <Button Content="Войти" Command="{Binding SignInCommand}" IsDefault="True"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Background="#1F3A5F" Foreground="White" Padding="0,10" Margin="0,6,0,0"/>
+                <Button Content="Продолжить как гость" Command="{Binding ContinueAsGuestCommand}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Background="Transparent" Foreground="#1F3A5F" Padding="0,8"/>
+            </StackPanel>
+        </Border>
+    </Panel>
+</UserControl>
